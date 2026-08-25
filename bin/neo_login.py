@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from neo_setup import _write_settings  # reuse the same settings.local.json writer
+from neo_agents import print_agents, resolve_access  # show what this account can reach right after login
 
 NEOSTUDIO_URL = "https://neostudio.neokube.fr"
 
@@ -70,6 +71,10 @@ def main() -> None:
 
     _write_settings(api_key)
     print(f"{GREEN}✓ Logged in as {login.get('email', email)} — personal key saved.{RESET}\n")
+
+    access = resolve_access(api_key)
+    if access:
+        print_agents(access)
 
 
 if __name__ == "__main__":

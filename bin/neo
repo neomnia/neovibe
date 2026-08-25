@@ -25,12 +25,19 @@ BIN_DIR="$(cd -P "$(dirname "$_src")" >/dev/null 2>&1 && pwd)"
 TERM_SCRIPT="$BIN_DIR/neo_term.py"
 SETUP_SCRIPT="$BIN_DIR/neo_setup.py"
 LOGIN_SCRIPT="$BIN_DIR/neo_login.py"
+AGENTS_SCRIPT="$BIN_DIR/neo_agents.py"
 NEOVIBE_KUBECONFIG="$HOME/.neovibe/kubeconfig"
 
 # `neo login` — authenticate with a NeoStudio account and mint a personal API key, instead of
 # pasting a shared key by hand (neo_setup.py's ask_api_key). Exits after, doesn't start a session.
 if [ "${1:-}" = "login" ]; then
   exec python3 "$LOGIN_SCRIPT"
+fi
+
+# `neo agents` — list which agent(s) the stored key currently unlocks (neokube manages the
+# actual agent fleet, this just reflects it). Exits after, doesn't start a session.
+if [ "${1:-}" = "agents" ]; then
+  exec python3 "$AGENTS_SCRIPT"
 fi
 
 # API key — always required, regardless of the machine.
