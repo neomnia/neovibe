@@ -21,6 +21,16 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      # ARUN-43 (29/09) : token d'installation de l'App GitHub (neomnia-agent-creator) genere
+      # a chaque run -- remplace un token personnel qui expirait (9+ incidents).
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          owner: neomnia
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -34,7 +44,7 @@ jobs:
 
       - name: Run semantic-release
         env:
-          GITHUB_TOKEN: ${{ secrets.RELEASE_BOT_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           npx --yes \
             -p semantic-release \
