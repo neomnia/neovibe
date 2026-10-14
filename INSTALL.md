@@ -42,14 +42,18 @@ neo
 Just like `claude` asks for an API key the first time, `neo` asks for a few things to paste
 (asked once, stored in `~/.neovibe/`, never versioned):
 
-1. **Agent API key** — protects the agent itself.
+1. **Agent API key** — protects the agent itself. If you have a NeoStudio (neokube.fr) account,
+   run `neo login` instead of pasting a key by hand — it authenticates with your email/password
+   and mints a personal key for you (scoped to your own account's access), saved to the same
+   place. Otherwise paste a key someone gave you.
 2. **Cluster API server address** — deployment-specific, ask your NeoKube admin.
 3. **Cluster access token** — strictly scoped (port-forward + reading pods, a single namespace,
    verified in practice: rejected on everything else in the cluster). The CA certificate is
    already known by the program (public, not secret), no need to provide it.
 
 Get these values from your NeoKube admin (or generate them yourself on kubinote if you have
-access there — see the internal topology docs in the private GitOps repo).
+access there — see the internal topology docs in the private GitOps repo), or use `neo login`
+for step 1 if you have a NeoStudio account.
 
 After that, `neo` detects it's already configured and starts directly on every launch.
 

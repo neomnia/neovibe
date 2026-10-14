@@ -40,6 +40,11 @@ calls made live, if any), and **Response** (the agent's final answer).
   types as Charlotte: `tool`, `step`, `token`, `error`, `done`, `heartbeat`).
 - `bin/neo_banner.py` — startup banner (real NeoKube logo via `chafa`, ASCII fallback).
 - `bin/neo_setup.py` — first-run configuration wizard (API key + cluster access token).
+- `bin/neo_login.py` — `neo login`: authenticates with a NeoStudio (neokube.fr) account and
+  mints a personal API key instead of pasting a shared one (see INSTALL.md).
+- `bin/neo_agents.py` — `neo agents`: lists which agent(s) the stored key currently gives
+  access to. neokube manages the actual agent fleet, not neovibe — this just reflects
+  whatever access NeoStudio has configured for the account.
 
 The **agent** code (backend, PydanticAI, multi-cluster tools) lives in the
 `neomnia/neokube-agents` repo (`agents/neo/neo_agent.py`, released as a versioned Docker image
